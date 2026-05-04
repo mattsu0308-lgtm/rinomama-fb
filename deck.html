@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>りのママFB — Deck</title>
+<script src="deck-stage.js"></script>
+<style>
+  /* ── Tokens ──────────────────────────────────────── */
+  :root {
+    --bg: #FAF6F1;
+    --paper: #FFFFFF;
+    --ink: #2B241E;
+    --ink-soft: #5C5048;
+    --ink-faint: #8C8079;
+    --rule: #ECE3D8;
+    --accent: #E89AAF;
+    --accent-deep: #C46B85;
+    --highlight: #FFF1B8;
+    --check: #4CAF50;
+    --good: #F4FBEF;
+    --note: #FFF4F6;
+    --section: #F4ECE0;
+  }
+
+  html, body {
+    margin: 0; padding: 0;
+    background: #1a1a1a;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+
+  deck-stage > section {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Arial, sans-serif;
+    font-size: 34px;
+    line-height: 1.7;
+    letter-spacing: .02em;
+    overflow: hidden;
+    padding: 100px 120px 80px;
+    box-sizing: border-box;
+  }
+
+  /* ── Cover ───────────────────────────────────────── */
+  .slide-cover {
+    background: linear-gradient(160deg, #FFE1EB 0%, #FFF6E8 60%, #FAF6F1 100%) !important;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .slide-cover .kicker {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    letter-spacing: .4em;
+    color: var(--accent-deep);
+    font-weight: 700;
+    margin-bottom: 36px;
+  }
+  .slide-cover h1 {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 132px;
+    font-weight: 900;
+    letter-spacing: .04em;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+  .slide-cover h1 .heart { color: var(--accent-deep); }
+  .slide-cover .meta {
+    margin-top: 56px;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    color: var(--ink-faint);
+    letter-spacing: .3em;
+  }
+
+  /* ── Intro ───────────────────────────────────────── */
+  .slide-intro {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .slide-intro p {
+    margin: 0 0 36px;
+    font-size: 44px;
+    line-height: 1.85;
+    color: var(--ink);
+  }
+  .slide-intro p:last-child { margin-bottom: 0; }
+  .slide-intro .kicker {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    letter-spacing: .3em;
+    color: var(--accent-deep);
+    margin-bottom: 50px;
+    font-weight: 700;
+  }
+
+  /* ── Section divider ─────────────────────────────── */
+  .slide-section {
+    background: linear-gradient(160deg, #FFF1F4 0%, #FFF8EC 100%) !important;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .slide-section .pill {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    letter-spacing: .35em;
+    color: #fff;
+    background: var(--accent-deep);
+    padding: 14px 38px;
+    border-radius: 999px;
+    margin-bottom: 56px;
+    font-weight: 700;
+  }
+  .slide-section h2 {
+    margin: 0;
+    font-size: 110px;
+    font-weight: 900;
+    letter-spacing: .04em;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .slide-section h2 .bra { color: var(--accent-deep); }
+  .slide-section .sub {
+    margin-top: 36px;
+    font-size: 32px;
+    color: var(--ink-soft);
+    letter-spacing: .15em;
+  }
+
+  /* ── Standard slide title ────────────────────────── */
+  .stitle {
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1.3;
+    margin: 0 0 52px;
+    color: var(--ink);
+    letter-spacing: .02em;
+  }
+  .stitle .num {
+    color: var(--accent-deep);
+    margin-right: 14px;
+  }
+  .stitle .hl {
+    background: linear-gradient(transparent 60%, var(--highlight) 60%);
+    padding: 0 6px;
+  }
+  .skicker {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    letter-spacing: .3em;
+    color: var(--accent-deep);
+    font-weight: 700;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+
+  /* ── Two-column layouts ─────────────────────────── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+  }
+
+  /* ── Account card ────────────────────────────────── */
+  .acct-card {
+    background: #fff;
+    border: 2px solid var(--rule);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 8px 28px rgba(43,36,30,.08);
+  }
+  .acct-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+  .acct-cap {
+    margin-top: 18px;
+    font-size: 24px;
+    color: var(--ink-faint);
+    text-align: center;
+    letter-spacing: .04em;
+    font-family: Georgia, serif;
+  }
+
+  /* ── Body text ───────────────────────────────────── */
+  .body-text { font-size: 34px; line-height: 1.85; color: var(--ink); }
+  .body-text.small { font-size: 30px; }
+  .aside {
+    font-size: 26px;
+    color: var(--ink-soft);
+    background: #F8F2EA;
+    border-radius: 12px;
+    padding: 18px 24px;
+    margin-top: 24px;
+    line-height: 1.7;
+  }
+
+  /* ── Hypothesis ─────────────────────────────────── */
+  .hypo-title {
+    font-size: 44px;
+    font-weight: 900;
+    color: var(--accent-deep);
+    margin-bottom: 36px;
+    line-height: 1.5;
+  }
+  .hypo-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .hypo-list > li {
+    background: #fff;
+    border: 2px solid var(--rule);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    font-size: 34px;
+    line-height: 1.6;
+  }
+  .hypo-list > li .arrow {
+    display: block;
+    margin-top: 12px;
+    font-size: 28px;
+    color: var(--accent-deep);
+    font-weight: 700;
+  }
+  .hypo-list .tag {
+    display: inline-block;
+    font-size: 22px;
+    background: var(--accent);
+    color: #fff;
+    padding: 2px 14px;
+    border-radius: 999px;
+    margin-left: 8px;
+    vertical-align: 4px;
+  }
+
+  /* ── Plan picks ─────────────────────────────────── */
+  .picks {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 36px;
+  }
+  .pick {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    background: var(--good);
+    border: 2px solid #C7E0B6;
+    border-radius: 16px;
+    padding: 28px 36px;
+  }
+  .pick .check {
+    width: 48px; height: 48px;
+    border-radius: 10px;
+    background: var(--check);
+    color: #fff;
+    display: grid; place-items: center;
+    font-weight: 900;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+  .pick .pick-text {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .pick .date {
+    display: block;
+    font-size: 22px;
+    color: var(--ink-faint);
+    font-weight: 400;
+    margin-top: 6px;
+    letter-spacing: .05em;
+  }
+
+  /* ── Post breakdown ─────────────────────────────── */
+  .post-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 28px;
+    font-weight: 900;
+    padding: 8px 28px;
+    border-radius: 999px;
+    margin-right: 16px;
+    letter-spacing: .08em;
+  }
+  .blabel {
+    display: inline-block;
+    background: #F1E9DC;
+    color: var(--ink);
+    font-size: 28px;
+    font-weight: 700;
+    padding: 6px 22px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    letter-spacing: .04em;
+  }
+  .flow-text {
+    font-size: 32px;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+  .flow-text .arrow {
+    color: var(--accent-deep);
+    font-weight: 700;
+    margin: 0 4px;
+  }
+  .good-list {
+    background: var(--good);
+    border-radius: 16px;
+    padding: 32px 40px;
+    list-style: none;
+    margin: 0;
+  }
+  .good-list li {
+    position: relative;
+    padding: 10px 0 10px 50px;
+    font-size: 30px;
+    line-height: 1.6;
+  }
+  .good-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: var(--check);
+    color: #fff;
+    font-weight: 900;
+    font-size: 22px;
+    display: grid;
+    place-items: center;
+  }
+
+  /* ── Tip slides ─────────────────────────────────── */
+  .tip-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    margin-bottom: 36px;
+  }
+  .tip-check {
+    flex-shrink: 0;
+    width: 64px; height: 64px;
+    border-radius: 14px;
+    background: var(--check);
+    color: #fff;
+    display: grid; place-items: center;
+    font-size: 36px;
+    font-weight: 900;
+    margin-top: 4px;
+  }
+  .tip-title {
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1.35;
+    color: var(--ink);
+    margin: 0;
+  }
+  .tip-body {
+    font-size: 32px;
+    line-height: 1.85;
+    color: var(--ink-soft);
+    margin-top: 28px;
+  }
+  .tip-body p { margin: 0 0 20px; }
+
+  /* image-pair */
+  .pairs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    margin-top: 24px;
+  }
+  .pair {
+    text-align: center;
+    background: #FBF7F1;
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .pair img {
+    width: 100%;
+    height: auto;
+    max-height: 540px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    margin: 0 auto;
+  }
+  .pair .arrow-up { font-size: 32px; color: var(--ink-faint); margin: 16px 0 8px; line-height: 1; }
+  .pair .pcap { font-size: 26px; line-height: 1.55; color: var(--ink); }
+
+  /* ── Closing ─────────────────────────────────────── */
+  .slide-end {
+    background: linear-gradient(160deg, #FFE1EB 0%, #FFF6E8 100%) !important;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .slide-end .heart {
+    font-size: 88px;
+    color: var(--accent-deep);
+    margin-bottom: 32px;
+  }
+  .slide-end h2 {
+    margin: 0;
+    font-size: 88px;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.3;
+    letter-spacing: .04em;
+  }
+  .slide-end p {
+    margin-top: 36px;
+    font-size: 36px;
+    color: var(--ink-soft);
+    letter-spacing: .1em;
+  }
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+  <!-- 1. COVER -->
+  <section data-label="01 表紙" class="slide-cover">
+    <div class="kicker">FEEDBACK</div>
+    <h1>りのママへ <span class="heart">♡</span></h1>
+    <div class="meta">2025 — INSTAGRAM REELS</div>
+  </section>
+
+  <!-- 2. INTRO -->
+  <section data-label="02 ご挨拶" class="slide-intro">
+    <div class="kicker">はじめに</div>
+    <p>こんにちは✨ 突然すみません。</p>
+    <p>大前提、どんな想いで発信されてるかなどの目的などを把握してないので、一般的な回答になりますが勝手にフィードバックさせていただきました。</p>
+    <p>撮影の画角などについては実際に <strong>5/9</strong> に話していきましょっ！</p>
+  </section>
+
+  <!-- 3. SECTION 1 DIVIDER -->
+  <section data-label="03 SECTION1 表紙" class="slide-section">
+    <div class="pill">SECTION 01</div>
+    <h2><span class="bra">【</span>アカウントについて<span class="bra">】</span></h2>
+    <div class="sub">プロフィール 1〜3行目の構成を見直す</div>
+  </section>
+
+  <!-- 4. ① 1行目 -->
+  <section data-label="04 ① 1行目">
+    <div class="skicker">POINT 01</div>
+    <h2 class="stitle"><span class="num">①</span>1行目は <span class="hl">どんな発信をしている人か？</span> を書くとよいです</h2>
+    <div class="two-col">
+      <div>
+        <div class="aside" style="margin-top:0; font-size:28px;">（何か会社からの指示で今の形にしかできないのであれば、スルーしてOKです）</div>
+        <p class="body-text" style="margin-top:36px;">例 👇</p>
+        <div class="acct-card" style="margin-top:18px;">
+          <img src="images/mumupanda.png" alt="mumupanda.hair の例">
+          <div class="acct-cap">EXAMPLE — mumupanda.hair</div>
+        </div>
+      </div>
+      <div class="acct-card">
+        <img src="images/miu_shibuya_gc.png" alt="miu.shibuya_gc プロフィール">
+        <div class="acct-cap">現状: miu.shibuya_gc</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ② 2行目 -->
+  <section data-label="05 ② 2行目">
+    <div class="skicker">POINT 02</div>
+    <h2 class="stitle"><span class="num">②</span>2行目は <span class="hl">「このアカウントを見るとどんな良いことがあるか？」</span> を書くとフォロー率が上がりやすいです</h2>
+    <div class="two-col">
+      <div>
+        <p class="body-text">例 👇</p>
+        <div class="acct-card" style="margin-top:18px;">
+          <img src="images/maya_arrange.png" alt="maya_arrange の例">
+          <div class="acct-cap">EXAMPLE — maya_arrange</div>
+        </div>
+      </div>
+      <div>
+        <p class="body-text" style="font-size:32px;">のように、「どんなことを教えてくれる動画なのか？」<br>などが <strong>3行目</strong> とかにあると良いですよね✨</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ③ 仮説 -->
+  <section data-label="06 ③ 見ている人の仮説">
+    <div class="skicker">POINT 03</div>
+    <h2 class="stitle"><span class="num">③</span>見ている人の仮説</h2>
+    <div class="hypo-title">⇒ プロのヘアメイクアップアーティストから簡単にできるメイクを学びたい</div>
+    <ul class="hypo-list">
+      <li>
+        見てる人がちょっと工夫だけでプロにやってもらったようになれる
+        <span class="arrow">⇒ 情報が知りたい、自分がもっとうまくなりたい <span class="tag">層</span></span>
+      </li>
+      <li>
+        プロの人の裏側がどうなってるか知りたい
+        <span class="arrow">⇒ りのママのファンになりたい <span class="tag">層</span></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 7. SECTION 2 DIVIDER -->
+  <section data-label="07 SECTION2 表紙" class="slide-section">
+    <div class="pill">SECTION 02</div>
+    <h2><span class="bra">【</span>企画・リールについて<span class="bra">】</span></h2>
+    <div class="sub">伸びている投稿の構造を分析</div>
+  </section>
+
+  <!-- 8. どんな企画が良いか -->
+  <section data-label="08 どんな企画が良いか">
+    <div class="skicker">どんな企画が良いか</div>
+    <h2 class="stitle">伸びている投稿が、こちらの2本</h2>
+    <div class="two-col" style="align-items:center;">
+      <div class="picks" style="margin-top:0;">
+        <div class="pick">
+          <div class="check">✓</div>
+          <div class="pick-text">そのメイク地味になってない？<span class="date">2/8投稿</span></div>
+        </div>
+        <div class="pick">
+          <div class="check">✓</div>
+          <div class="pick-text">ヘアメイクさんの1日<span class="date">4/28投稿</span></div>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <img src="images/reel_thumbs.png" alt="伸びているリールのサムネイル" style="max-width:100%; max-height:560px; border-radius:14px;">
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. 2/8 構成 -->
+  <section data-label="09 2/8 構成">
+    <div class="skicker"><span class="post-tag" style="font-size:24px;">2/8投稿</span> 投稿の構成</div>
+    <h2 class="stitle">2/8投稿の方は</h2>
+    <div style="margin-bottom:44px;">
+      <div class="blabel">【テロップ】</div>
+      <div class="flow-text">・悩み<span class="arrow">⇒</span>悩みの解決策の提示<span class="arrow">⇒</span>具体的な説明<span class="arrow">⇒</span>メイク後の完成形</div>
+    </div>
+    <div>
+      <div class="blabel">【映像】</div>
+      <div class="flow-text">・ビフォーアフター<span class="arrow">⇒</span>メイクしているシーン<span class="arrow">⇒</span>完成形</div>
+    </div>
+  </section>
+
+  <!-- 10. 2/8 良かった点 -->
+  <section data-label="10 2/8 良かった点">
+    <div class="skicker"><span class="post-tag" style="font-size:24px;">2/8投稿</span> 良かった点</div>
+    <h2 class="stitle">テロップ・映像・テンポ、全部良い</h2>
+    <ul class="good-list" style="font-size:30px;">
+      <li>テロップと映像が合っている</li>
+      <li>かわいい、きれいな映像なのに「ホリデーツイスト」でギャップが発生してる</li>
+      <li>寄りと引きのバランスがちょうどいい</li>
+      <li>「1mmのこだわり」がプロっぽさを感じる</li>
+      <li>「目が離せない自分に」が見ている人を「自分もそうなれるかも」と思わせてくれる</li>
+      <li>最後のCTA（DM待ってます）のところの画面の切り替わりがテンポが良くてよい</li>
+    </ul>
+  </section>
+
+  <!-- 11. 4/28 構成 -->
+  <section data-label="11 4/28 構成">
+    <div class="skicker"><span class="post-tag" style="font-size:24px;">4/28投稿</span> 投稿の構成</div>
+    <h2 class="stitle">4/28投稿の方は</h2>
+    <div style="margin-bottom:44px;">
+      <div class="blabel">【テロップ】</div>
+      <div class="flow-text">・結論<span class="arrow">⇒</span>具体の説明<span class="arrow">⇒</span>実際の裏側<span class="arrow">⇒</span>具体</div>
+    </div>
+    <div>
+      <div class="blabel">【映像】</div>
+      <div class="flow-text">・引きで建物から<span class="arrow">⇒</span>メイク道具<span class="arrow">⇒</span>メイク前後のビフォアフ<span class="arrow">⇒</span>ポイントの説明<br>　<span class="arrow">⇒</span>実際の撮影時の映像<span class="arrow">⇒</span>ドレス用の映像</div>
+    </div>
+  </section>
+
+  <!-- 12. 4/28 良かった点 -->
+  <section data-label="12 4/28 良かった点">
+    <div class="skicker"><span class="post-tag" style="font-size:24px;">4/28投稿</span> 良かった点</div>
+    <h2 class="stitle">音ハメと裏側で、最後まで見られる</h2>
+    <ul class="good-list">
+      <li>BGMとカットが音ハメになってるシーンが多かった</li>
+      <li>引きと寄りのバランスが良かった</li>
+      <li>撮影の裏側を感じられる映像が多くて続きが全般的に気になって最後まで見れた</li>
+      <li>テロップと映像があっているので、ストレスなく最後まで見れた</li>
+    </ul>
+  </section>
+
+  <!-- 13. SECTION 3 DIVIDER -->
+  <section data-label="13 SECTION3 表紙" class="slide-section">
+    <div class="pill">SECTION 03</div>
+    <h2>⑤ 今後注意した方が良い点</h2>
+    <div class="sub">3つのチェックポイント</div>
+  </section>
+
+  <!-- 14. Tip 1 -->
+  <section data-label="14 Tip1 テーマを決める">
+    <div class="skicker">CHECK 01</div>
+    <div class="tip-head">
+      <div class="tip-check">✓</div>
+      <h2 class="tip-title">投稿する前に何を伝えたいかを決めると良さそう！</h2>
+    </div>
+    <div class="tip-body">
+      <p>きっとテーマはあるんだろうけど伝わり切ってないと思う 😅</p>
+      <p>その後に、りのママのリールを初めて見る人が「どうやったらそのテーマが伝わるか？」を考えてみると、冒頭の映像やテロップの見せ方などが出てくると思います ✨</p>
+    </div>
+  </section>
+
+  <!-- 15. Tip 2 -->
+  <section data-label="15 Tip2 冒頭3秒">
+    <div class="skicker">CHECK 02</div>
+    <div class="tip-head">
+      <div class="tip-check">✓</div>
+      <h2 class="tip-title">冒頭3秒に伝えたい事を「映像」と「テロップ」で出す方がいい</h2>
+    </div>
+    <div class="pairs">
+      <div class="pair">
+        <img src="images/ex_gw.png" alt="GW目前の例">
+        <div class="arrow-up">↑</div>
+        <div class="pcap">悩みから入るのは良いけど映像の動きが少ない、桜だけだと伝わりづらい</div>
+      </div>
+      <div class="pair">
+        <img src="images/ex_jimi.png" alt="そのメイク、地味になってない？の例">
+        <div class="arrow-up">↑</div>
+        <div class="pcap">すっぴんの人でメイクが始まる感がある</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16. Tip 3 -->
+  <section data-label="16 Tip3 テロップ位置">
+    <div class="skicker">CHECK 03</div>
+    <div class="tip-head">
+      <div class="tip-check">✓</div>
+      <h2 class="tip-title">テロップはあまり下になりすぎないようにする</h2>
+    </div>
+    <div class="pairs">
+      <div class="pair">
+        <img src="images/ex_shitasugi.png" alt="少し下すぎの例">
+        <div class="arrow-up">↑</div>
+        <div class="pcap">少し下すぎ</div>
+      </div>
+      <div class="pair">
+        <img src="images/ex_korekurai.png" alt="このくらいが○の例">
+        <div class="arrow-up">↑</div>
+        <div class="pcap">このくらいが○</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17. Closing -->
+  <section data-label="17 おわりに" class="slide-end">
+    <div class="heart">♡</div>
+    <h2>5/9 に直接<br>お話ししましょう</h2>
+    <p>ありがとうございました！</p>
+  </section>
+
+</deck-stage>
+
+</body>
+</html>
